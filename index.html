@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodePVG Project Monitor</title>
+    <style>
+        :root {
+            --primary-bg: #1a1a1a;
+            --secondary-bg: #2a2a2a;
+            --text-color: #e0e0e0;
+            --header-color: #ffffff;
+            --accent-color: #007bff;
+            --border-color: #444;
+            --code-bg: #1e1e1e;
+            --code-text: #d4d4d4;
+            --link-hover: #4da3ff;
+            --good-color: #28a745;
+            --bad-color: #dc3545;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            background-color: var(--primary-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        header {
+            background-color: var(--secondary-bg);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: var(--header-color);
+        }
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+        nav a:hover, nav a.active {
+            color: var(--accent-color);
+        }
+        .container {
+            max-width: 960px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        section {
+            display: none;
+            background-color: var(--secondary-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        section.active {
+            display: block;
+        }
+        h1, h2, h3, h4 {
+            color: var(--header-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+        h1 { font-size: 2.2rem; }
+        h2 { font-size: 1.8rem; }
+        h3 { font-size: 1.4rem; }
+        h4 { font-size: 1.2rem; }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        li {
+            margin-bottom: 0.5rem;
+        }
+        code {
+            font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            padding: 0.2em 0.4em;
+            border-radius: 3px;
+            font-size: 0.9em;
+        }
+        pre {
+            background-color: var(--code-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            padding: 1rem;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        pre code {
+            padding: 0;
+            background: none;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid var(--border-color);
+            margin: 2rem 0;
+        }
+        strong {
+            color: var(--accent-color);
+        }
+        input[type="checkbox"] {
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+        /* Good/Bad examples styling */
+        .good-code-block::before {
+            content: '✅ GOOD:';
+            color: var(--good-color);
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        .bad-code-block::before {
+            content: '❌ BAD:';
+            color: var(--bad-color);
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>CodePVG Project Monitor</h1>
+        <nav>
+            <a href="#roadmap" class="nav-link active">Project Roadmap</a>
+            <a href="#rules" class="nav-link">Development Rules</a>
+            <a href="#setup" class="nav-link">Self-Hosted Setup</a>
+            <a href="#analysis" class="nav-link">Project Analysis</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <section id="roadmap" class="page active">
+            <h1>CodePVG Project Development Roadmap</h1>
+
+            <h2>🎯 <strong>Project Overview</strong></h2>
+            <p><strong>CodePVG</strong> - College Coding Platform for 100+ daily students with self-hosted Judge0</p>
+            
+            <h2>📋 <strong>Development Rules & Guidelines</strong></h2>
+            <h3><strong>1. Development Principles</strong></h3>
+            <ul>
+            <li><strong>Student-First Design</strong>: Every feature must enhance learning experience</li>
+            <li><strong>Admin Efficiency</strong>: All admin tools must be intuitive and powerful</li>
+            <li><strong>Performance Priority</strong>: Optimize for 100+ concurrent users</li>
+            <li><strong>Security First</strong>: Implement proper authentication and authorization</li>
+            <li><strong>Mobile Responsive</strong>: Works perfectly on mobile devices</li>
+            </ul>
+            <h3><strong>2. Code Standards</strong></h3>
+            <ul>
+            <li>Use TypeScript for all new files</li>
+            <li>Follow Next.js 15 App Router patterns</li>
+            <li>Implement proper error handling</li>
+            <li>Add loading states for all async operations</li>
+            <li>Use Tailwind CSS for consistent styling</li>
+            <li>Follow React best practices with hooks</li>
+            </ul>
+            <h3><strong>3. Database Rules</strong></h3>
+            <ul>
+            <li>All tables must have RLS (Row Level Security) enabled</li>
+            <li>Use proper foreign key relationships</li>
+            <li>Implement soft deletes where appropriate</li>
+            <li>Add proper indexes for performance</li>
+            <li>Use UUIDs for all primary keys</li>
+            </ul>
+            
+            <hr>
+            
+            <h2>🚀 <strong>Phase 1: Foundation (Week 1)</strong></h2>
+            <h3><strong>1.1 Authentication System</strong></h3>
+            <p><strong>Priority: CRITICAL</strong></p>
+            <h4><strong>Student Features:</strong></h4>
+            <ul>
+            <li><input type="checkbox" disabled> Email/password registration with PRN validation</li>
+            <li><input type="checkbox" disabled> Email verification system</li>
+            <li><input type="checkbox" disabled> Password reset functionality</li>
+            <li><input type="checkbox" disabled> Profile creation with social links</li>
+            <li><input type="checkbox" disabled> Username generation and management</li>
+            </ul>
+            <h4><strong>Admin Features:</strong></h4>
+            <ul>
+            <li><input type="checkbox" disabled> Admin registration (invite-only)</li>
+            <li><input type="checkbox" disabled> User approval workflow</li>
+            <li><input type="checkbox" disabled> Bulk user management</li>
+            <li><input type="checkbox" disabled> User role management</li>
+            <li><input type="checkbox" disabled> Account suspension/activation</li>
+            </ul>
+            <h4><strong>Technical Implementation:</strong></h4>
+<pre><code>// User roles and permissions
+interface User {
+  id: string
+  name: string
+  email: string
+  prn?: string
+  role: 'student' | 'admin'
+  approval_status: 'pending' | 'approved' | 'rejected'
+  username: string
+  streak: number
+  points: number
+  badges: string[]
+  created_at: string
+  updated_at: string
+}</code></pre>
+            
+            <h3><strong>1.2 Database Schema</strong></h3>
+            <p><strong>Priority: CRITICAL</strong></p>
+            <h4><strong>Core Tables:</strong></h4>
+            <ul>
+            <li><input type="checkbox" disabled> `users` - User profiles and authentication</li>
+            <li><input type="checkbox" disabled> `problems` - Coding problems with test cases</li>
+            <li><input type="checkbox" disabled> `contests` - Contest information and scheduling</li>
+            <li><input type="checkbox" disabled> `submissions` - Code submissions and results</li>
+            <li><input type="checkbox" disabled> `contest_problems` - Many-to-many relationship</li>
+            <li><input type="checkbox" disabled> `contest_participants` - Contest participation tracking</li>
+            <li><input type="checkbox" disabled> `leaderboard` - Real-time rankings</li>
+            <li><input type="checkbox" disabled> `notifications` - User notifications</li>
+            </ul>
+            <h4><strong>Database Setup:</strong></h4>
+<pre><code>-- Enable RLS on all tables
+ALTER TABLE users ENABLE ROW LEVEL SECURITY;
+ALTER TABLE problems ENABLE ROW LEVEL SECURITY;
+ALTER TABLE contests ENABLE ROW LEVEL SECURITY;
+ALTER TABLE submissions ENABLE ROW LEVEL SECURITY;
+
+-- Create proper indexes
+CREATE INDEX idx_submissions_user_id ON submissions(user_id);
+CREATE INDEX idx_submissions_problem_id ON submissions(problem_id);
+CREATE INDEX idx_leaderboard_points ON leaderboard(points DESC);</code></pre>
+            
+            <hr>
+            
+            <h2>🎯 <strong>Phase 2: Core Features (Week 2)</strong></h2>
+            <h3><strong>2.1 Problem Management System</strong></h3>
+            <p><strong>Priority: HIGH</strong></p>
+            <h4><strong>Admin Features:</strong></h4>
+            <ul>
+            <li><input type="checkbox" disabled> Problem creation with rich text editor</li>
+            <li><input type="checkbox" disabled> Test case management (input/output)</li>
+            <li><input type="checkbox" disabled> Difficulty level assignment</li>
+            <li><input type="checkbox" disabled> Problem categorization</li>
+            <li><input type="checkbox" disabled> Bulk problem import/export</li>
+            <li><input type="checkbox" disabled> Problem versioning and history</li>
+            </ul>
+            <h4><strong>Student Features:</strong></h4>
+            <ul>
+            <li><input type="checkbox" disabled> Problem browsing with filters</li>
+            <li><input type="checkbox" disabled> Problem difficulty indicators</li>
+            <li><input type="checkbox" disabled> Problem statistics (solve rate, attempts)</li>
+            <li><input type="checkbox" disabled> Problem bookmarks and favorites</li>
+            <li><input type="checkbox" disabled> Problem search and categorization</li>
+            </ul>
+            <h4><strong>Technical Implementation:</strong></h4>
+<pre><code>interface Problem {
+  id: string
+  title: string
+  description: string
+  difficulty: 'easy' | 'medium' | 'hard'
+  points: number
+  time_limit: number
+  memory_limit: number
+  test_cases: TestCase[]
+  tags: string[]
+  created_by: string
+  created_at: string
+  updated_at: string
+}
+
+interface TestCase {
+  input: string
+  expected_output: string
+  is_hidden: boolean
+  points: number
+}</code></pre>
+
+            <h3><strong>2.2 Contest System</strong></h3>
+            <p><strong>Priority: HIGH</strong></p>
+            <h4><strong>Admin Features:</strong></h4>
+            <ul>
+                <li><input type="checkbox" disabled> Contest creation wizard</li>
+                <li><input type="checkbox" disabled> Problem assignment to contests</li>
+                <li><input type="checkbox" disabled> Contest scheduling and timing</li>
+                <li><input type="checkbox" disabled> Contest participant management</li>
+                <li><input type="checkbox" disabled> Real-time contest monitoring</li>
+                <li><input type="checkbox" disabled> Contest results and analytics</li>
+            </ul>
+            <h4><strong>Student Features:</strong></h4>
+            <ul>
+                <li><input type="checkbox" disabled> Contest registration</li>
+                <li><input type="checkbox" disabled> Live contest participation</li>
+                <li><input type="checkbox" disabled> Contest leaderboard</li>
+                <li><input type="checkbox" disabled> Contest history and results</li>
+                <li><input type="checkbox" disabled> Contest notifications</li>
+            </ul>
+            <h4><strong>Technical Implementation:</strong></h4>
+<pre><code>interface Contest {
+  id: string
+  name: string
+  description: string
+  start_time: string
+  end_time: string
+  is_active: boolean
+  problems: Problem[]
+  participants: User[]
+  created_by: string
+  created_at: string
+}
+
+interface ContestParticipation {
+  user_id: string
+  contest_id: string
+  joined_at: string
+  problems_solved: number
+  total_points: number
+  rank: number
+}</code></pre>
+            
+            <hr>
+
+            <h2>🏆 <strong>Phase 3: Advanced Features (Week 3)</strong></h2>
+            <h3><strong>3.1 Code Execution System</strong></h3>
+            <p><strong>Priority: CRITICAL</strong></p>
+            <h4><strong>Self-Hosted Judge0 Setup:</strong></h4>
+            <ul>
+                <li><input type="checkbox" disabled> Docker deployment on DigitalOcean</li>
+                <li><input type="checkbox" disabled> Judge0 configuration for security</li>
+                <li><input type="checkbox" disabled> Language support (70+ languages)</li>
+                <li><input type="checkbox" disabled> Execution time and memory limits</li>
+                <li><input type="checkbox" disabled> Sandbox security implementation</li>
+                <li><input type="checkbox" disabled> Performance monitoring</li>
+            </ul>
+            <h4><strong>Technical Implementation:</strong></h4>
+<pre><code># docker-compose.yml for Judge0
+version: '3.8'
+services:
+  judge0:
+    image: judge0/judge0:1.13.0
+    ports:
+      - "2358:2358"
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - POSTGRES_HOST=postgres
+      - JUDGE0_ENABLE_WAIT_RESULT=true
+      - JUDGE0_ENABLE_COMPILER_OPTIONS=true</code></pre>
+            <h4><strong>Code Execution Features:</strong></h4>
+            <ul>
+                <li><input type="checkbox" disabled> Real-time code execution</li>
+                <li><input type="checkbox" disabled> Multiple language support</li>
+                <li><input type="checkbox" disabled> Test case validation</li>
+                <li><input type="checkbox" disabled> Execution time tracking</li>
+                <li><input type="checkbox" disabled> Memory usage monitoring</li>
+                <li><input type="checkbox" disabled> Error handling and reporting</li>
+            </ul>
+
+            <h3><strong>3.2 Leaderboard System</strong></h3>
+            <p><strong>Priority: HIGH</strong></p>
+            <h4><strong>Features:</strong></h4>
+            <ul>
+                <li><input type="checkbox" disabled> Global leaderboard with rankings</li>
+                <li><input type="checkbox" disabled> Contest-specific leaderboards</li>
+                <li><input type="checkbox" disabled> Real-time updates</li>
+                <li><input type="checkbox" disabled> Historical rankings</li>
+                <li><input type="checkbox" disabled> Achievement system</li>
+                <li><input type="checkbox" disabled> Streak tracking</li>
+            </ul>
+            <h4><strong>Technical Implementation:</strong></h4>
+<pre><code>interface LeaderboardEntry {
+  user_id: string
+  name: string
+  points: number
+  streak: number
+  badges: string[]
+  rank: number
+  problems_solved: number
+  contests_won: number
+  last_activity: string
+}</code></pre>
+
+            <hr>
+
+            <h2>📊 <strong>Phase 4: Analytics & Monitoring (Week 4)</strong></h2>
+            <h3><strong>4.1 Admin Analytics</strong></h3>
+            <p><strong>Priority: MEDIUM</strong></p>
+            <h4><strong>Dashboard Features:</strong></h4>
+            <ul>
+                <li><input type="checkbox" disabled> User activity analytics</li>
+                <li><input type="checkbox" disabled> Problem difficulty analysis</li>
+                <li><input type="checkbox" disabled> Contest performance metrics</li>
+                <li><input type="checkbox" disabled> System usage statistics</li>
+                <li><input type="checkbox" disabled> Performance monitoring</li>
+                <li><input type="checkbox" disabled> Error tracking and reporting</li>
+            </ul>
+            
+            <h3><strong>4.2 Student Progress Tracking</strong></h3>
+            <p><strong>Priority: MEDIUM</strong></p>
+            <h4><strong>Features:</strong></h4>
+            <ul>
+                <li><input type="checkbox" disabled> Personal progress dashboard</li>
+                <li><input type="checkbox" disabled> Skill development tracking</li>
+                <li><input type="checkbox" disabled> Problem-solving history</li>
+                <li><input type="checkbox" disabled> Achievement milestones</li>
+                <li><input type="checkbox" disabled> Learning path recommendations</li>
+                <li><input type="checkbox" disabled> Performance insights</li>
+            </ul>
+            
+            <hr>
+
+            <h2>🔧 <strong>Phase 5: Deployment & Production (Week 5)</strong></h2>
+            <h3><strong>5.1 Self-Hosted Infrastructure</strong></h3>
+            <p><strong>Priority: CRITICAL</strong></p>
+            <h4><strong>DigitalOcean Setup:</strong></h4>
+            <ul>
+                <li><input type="checkbox" disabled> Droplet configuration (2GB RAM, 1 CPU)</li>
+                <li><input type="checkbox" disabled> Docker installation and setup</li>
+                <li><input type="checkbox" disabled> Judge0 deployment</li>
+                <li><input type="checkbox" disabled> Database setup (PostgreSQL)</li>
+                <li><input type="checkbox" disabled> Redis setup for caching</li>
+                <li><input type="checkbox" disabled> Nginx reverse proxy</li>
+                <li><input type="checkbox" disabled> SSL certificate setup</li>
+                <li><input type="checkbox" disabled> Firewall configuration</li>
+            </ul>
+            <h4><strong>Technical Specifications:</strong></h4>
+<pre><code># Server Requirements
+- OS: Ubuntu 20.04 LTS
+- RAM: 2GB minimum
+- CPU: 1 core minimum
+- Storage: 25GB SSD
+- Network: 1TB transfer</code></pre>
+
+            <h3><strong>5.2 Production Deployment</strong></h3>
+            <p><strong>Priority: CRITICAL</strong></p>
+            <h4><strong>Frontend (Vercel):</strong></h4>
+            <ul>
+                <li><input type="checkbox" disabled> Environment variables setup</li>
+                <li><input type="checkbox" disabled> Domain configuration</li>
+                <li><input type="checkbox" disabled> CDN optimization</li>
+                <li><input type="checkbox" disabled> Performance monitoring</li>
+                <li><input type="checkbox" disabled> Error tracking</li>
+            </ul>
+            <h4><strong>Backend (Self-hosted):</strong></h4>
+            <ul>
+                <li><input type="checkbox" disabled> Judge0 API deployment</li>
+                <li><input type="checkbox" disabled> Database optimization</li>
+                <li><input type="checkbox" disabled> Caching implementation</li>
+                <li><input type="checkbox" disabled> Load balancing</li>
+                <li><input type="checkbox" disabled> Backup strategy</li>
+            </ul>
+
+            <hr>
+            
+            <h2>📱 <strong>Phase 6: Mobile & UX (Week 6)</strong></h2>
+            <h3><strong>6.1 Mobile Optimization</strong></h3>
+            <p><strong>Priority: MEDIUM</strong></p>
+            <h4><strong>Features:</strong></h4>
+            <ul>
+                <li><input type="checkbox" disabled> Responsive design improvements</li>
+                <li><input type="checkbox" disabled> Mobile-specific UI components</li>
+                <li><input type="checkbox" disabled> Touch-friendly interactions</li>
+                <li><input type="checkbox" disabled> Mobile code editor optimization</li>
+                <li><input type="checkbox" disabled> Offline capability planning</li>
+            </ul>
+
+            <h3><strong>6.2 User Experience</strong></h3>
+            <p><strong>Priority: HIGH</strong></p>
+            <h4><strong>Features:</strong></h4>
+            <ul>
+                <li><input type="checkbox" disabled> Intuitive navigation</li>
+                <li><input type="checkbox" disabled> Quick problem access</li>
+                <li><input type="checkbox" disabled> Real-time notifications</li>
+                <li><input type="checkbox" disabled> Dark/light theme toggle</li>
+                <li><input type="checkbox" disabled> Accessibility improvements</li>
+                <li><input type="checkbox" disabled> Performance optimizations</li>
+            </ul>
+
+            <hr>
+            
+            <h2>🧪 <strong>Phase 7: Testing & Quality Assurance (Week 7)</strong></h2>
+            <h3><strong>7.1 Testing Strategy</strong></h3>
+            <p><strong>Priority: HIGH</strong></p>
+            <h4><strong>Testing Types:</strong></h4>
+            <ul>
+                <li><input type="checkbox" disabled> Unit tests for core functions</li>
+                <li><input type="checkbox" disabled> Integration tests for APIs</li>
+                <li><input type="checkbox" disabled> End-to-end tests for user flows</li>
+                <li><input type="checkbox" disabled> Performance testing</li>
+                <li><input type="checkbox" disabled> Security testing</li>
+                <li><input type="checkbox" disabled> Load testing (100+ concurrent users)</li>
+            </ul>
+
+            <h3><strong>7.2 Quality Assurance</strong></h3>
+            <p><strong>Priority: MEDIUM</strong></p>
+            <h4><strong>QA Checklist:</strong></h4>
+            <ul>
+                <li><input type="checkbox" disabled> Cross-browser compatibility</li>
+                <li><input type="checkbox" disabled> Mobile responsiveness</li>
+                <li><input type="checkbox" disabled> Accessibility compliance</li>
+                <li><input type="checkbox" disabled> Performance optimization</li>
+                <li><input type="checkbox" disabled> Security audit</li>
+                <li><input type="checkbox" disabled> Code review and refactoring</li>
+            </ul>
+            
+            <hr>
+
+            <h2>🚀 <strong>Phase 8: Launch & Monitoring (Week 8)</strong></h2>
+            <h3><strong>8.1 Launch Preparation</strong></h3>
+            <p><strong>Priority: CRITICAL</strong></p>
+            <h4><strong>Pre-Launch:</strong></h4>
+            <ul>
+                <li><input type="checkbox" disabled> Beta testing with select students</li>
+                <li><input type="checkbox" disabled> Performance optimization</li>
+                <li><input type="checkbox" disabled> Security audit</li>
+                <li><input type="checkbox" disabled> Documentation completion</li>
+                <li><input type="checkbox" disabled> Training materials</li>
+                <li><input type="checkbox" disabled> Support system setup</li>
+            </ul>
+            
+            <h3><strong>8.2 Production Monitoring</strong></h3>
+            <p><strong>Priority: HIGH</strong></p>
+            <h4><strong>Monitoring Setup:</strong></h4>
+            <ul>
+                <li><input type="checkbox" disabled> Application performance monitoring</li>
+                <li><input type="checkbox" disabled> Error tracking and alerting</li>
+                <li><input type="checkbox" disabled> User analytics</li>
+                <li><input type="checkbox" disabled> System health monitoring</li>
+                <li><input type="checkbox" disabled> Backup and recovery procedures</li>
+                <li><input type="checkbox" disabled> Incident response plan</li>
+            </ul>
+            
+            <hr>
+
+            <h2>💰 <strong>Cost Breakdown</strong></h2>
+            <h3><strong>Monthly Infrastructure Costs:</strong></h3>
+            <ul>
+                <li><strong>DigitalOcean Droplet:</strong> $12/month (2GB RAM, 1 CPU)</li>
+                <li><strong>Vercel (Frontend):</strong> $0/month (Free tier)</li>
+                <li><strong>Supabase (Database):</strong> $0/month (Free tier)</li>
+                <li><strong>Domain:</strong> $12/year</li>
+                <li><strong>Total:</strong> ~$13/month</li>
+            </ul>
+            <h3><strong>Scaling Costs (Future):</strong></h3>
+            <ul>
+                <li><strong>DigitalOcean Upgrade:</strong> $24/month (4GB RAM, 2 CPU)</li>
+                <li><strong>Supabase Pro:</strong> $25/month (if needed)</li>
+                <li><strong>Total with scaling:</strong> ~$37/month</li>
+            </ul>
+
+            <hr>
+            
+            <h2>📋 <strong>Daily Development Checklist</strong></h2>
+            <h3><strong>Morning Routine:</strong></h3>
+            <ul>
+                <li><input type="checkbox" disabled> Check project status and priorities</li>
+                <li><input type="checkbox" disabled> Review yesterday's progress</li>
+                <li><input type="checkbox" disabled> Plan today's tasks</li>
+                <li><input type="checkbox" disabled> Update TODO list</li>
+            </ul>
+            <h3><strong>Development Session:</strong></h3>
+            <ul>
+                <li><input type="checkbox" disabled> Focus on one feature at a time</li>
+                <li><input type="checkbox" disabled> Write tests for new code</li>
+                <li><input type="checkbox" disabled> Update documentation</li>
+                <li><input type="checkbox" disabled> Test on mobile devices</li>
+                <li><input type="checkbox" disabled> Commit changes with clear messages</li>
+            </ul>
+            <h3><strong>Evening Review:</strong></h3>
+            <ul>
+                <li><input type="checkbox" disabled> Test all new features</li>
+                <li><input type="checkbox" disabled> Update project documentation</li>
+                <li><input type="checkbox" disabled> Plan next day's tasks</li>
+                <li><input type="checkbox" disabled> Review code quality</li>
+                <li><input type="checkbox" disabled> Update deployment status</li>
+            </ul>
+
+            <hr>
+            
+            <h2>🎯 <strong>Success Metrics</strong></h2>
+            <h3><strong>Technical Metrics:</strong></h3>
+            <ul>
+                <li>Page load time &lt; 2 seconds</li>
+                <li>99.9% uptime</li>
+                <li>Support 100+ concurrent users</li>
+                <li>Mobile responsiveness score &gt; 90</li>
+                <li>Security score A+</li>
+            </ul>
+            <h3><strong>User Metrics:</strong></h3>
+            <ul>
+                <li>Student engagement &gt; 80%</li>
+                <li>Problem solve rate &gt; 60%</li>
+                <li>Contest participation &gt; 70%</li>
+                <li>User satisfaction &gt; 4.5/5</li>
+                <li>Daily active users &gt; 100</li>
+            </ul>
+
+            <hr>
+
+            <h2>📞 <strong>Emergency Procedures</strong></h2>
+            <h3><strong>If Server Goes Down:</strong></h3>
+            <ul>
+                <li>Check DigitalOcean dashboard</li>
+                <li>Restart services: <code>docker-compose restart</code></li>
+                <li>Check logs: <code>docker-compose logs</code></li>
+                <li>Restore from backup if needed</li>
+                <li>Notify users via status page</li>
+            </ul>
+            <h3><strong>If Database Issues:</strong></h3>
+            <ul>
+                <li>Check Supabase dashboard</li>
+                <li>Verify connection strings</li>
+                <li>Check RLS policies</li>
+                <li>Restore from backup</li>
+                <li>Update environment variables</li>
+            </ul>
+            <h3><strong>If Judge0 Fails:</strong></h3>
+            <ul>
+                <li>Check Docker containers</li>
+                <li>Restart Judge0: <code>docker-compose restart judge0</code></li>
+                <li>Check Redis connection</li>
+                <li>Verify API endpoints</li>
+                <li>Fallback to RapidAPI if needed</li>
+            </ul>
+
+            <hr>
+            <p><strong>Remember: This is a living document. Update it as the project evolves and new requirements emerge.</strong></p>
+        </section>
+
+        <section id="rules" class="page">
+            <h1>CodePVG Development Rules & Guidelines</h1>
+
+            <h2>🎯 <strong>Core Development Principles</strong></h2>
+            <h3><strong>1. Student-First Approach</strong></h3>
+            <ul>
+            <li>Every feature must enhance the learning experience</li>
+            <li>UI/UX should be intuitive for college students</li>
+            <li>Performance must be optimized for 100+ concurrent users</li>
+            <li>Mobile-first design for accessibility</li>
+            </ul>
+            <h3><strong>2. Admin Efficiency</strong></h3>
+            <ul>
+            <li>All admin tools must be powerful yet simple</li>
+            <li>Bulk operations for user management</li>
+            <li>Real-time monitoring and analytics</li>
+            <li>One-click actions for common tasks</li>
+            </ul>
+            <h3><strong>3. Security First</strong></h3>
+            <ul>
+            <li>Implement proper authentication and authorization</li>
+            <li>Use Row-Level Security (RLS) on all database tables</li>
+            <li>Validate all user inputs</li>
+            <li>Sanitize code execution environment</li>
+            <li>Regular security audits</li>
+            </ul>
+
+            <hr>
+            
+            <h2>📋 <strong>Development Workflow</strong></h2>
+            <h3><strong>Daily Development Process:</strong></h3>
+            <ol>
+            <li><strong>Morning Planning (15 mins)</strong>
+                <ul>
+                <li>Review PROJECT_ROADMAP.md</li>
+                <li>Check current phase priorities</li>
+                <li>Plan today's specific tasks</li>
+                <li>Update TODO list</li>
+                </ul>
+            </li>
+            <li><strong>Development Session (2-4 hours)</strong>
+                <ul>
+                <li>Focus on ONE feature at a time</li>
+                <li>Write tests for new code</li>
+                <li>Test on mobile devices</li>
+                <li>Update documentation</li>
+                <li>Commit with clear messages</li>
+                </ul>
+            </li>
+            <li><strong>Evening Review (15 mins)</strong>
+                <ul>
+                <li>Test all new features</li>
+                <li>Update project status</li>
+                <li>Plan next day's tasks</li>
+                <li>Review code quality</li>
+                </ul>
+            </li>
+            </ol>
+            <h3><strong>Weekly Milestones:</strong></h3>
+            <ul>
+            <li><strong>Week 1:</strong> Authentication + Database</li>
+            <li><strong>Week 2:</strong> Problems + Contests</li>
+            <li><strong>Week 3:</strong> Code Execution + Leaderboard</li>
+            <li><strong>Week 4:</strong> Analytics + Monitoring</li>
+            <li><strong>Week 5:</strong> Deployment + Production</li>
+            <li><strong>Week 6:</strong> Mobile + UX</li>
+            <li><strong>Week 7:</strong> Testing + QA</li>
+            <li><strong>Week 8:</strong> Launch + Monitoring</li>
+            </ul>
+
+            <hr>
+
+            <h2>🏗️ <strong>Technical Standards</strong></h2>
+            <h3><strong>Code Quality Rules:</strong></h3>
+            <div class="good-code-block">
+                <p>Clear, typed interfaces</p>
+<pre><code>interface User {
+  id: string
+  name: string
+  email: string
+  role: 'student' | 'admin'
+  approval_status: 'pending' | 'approved' | 'rejected'
+}</code></pre>
+            </div>
+            <div class="bad-code-block">
+                <p>Any types, unclear structure</p>
+<pre><code>interface User {
+  id: any
+  data: any
+  status: any
+}</code></pre>
+            </div>
+            <h3><strong>Database Rules:</strong></h3>
+            <div class="good-code-block">
+                <p>Proper RLS policies</p>
+<pre><code>-- ✅ GOOD: Proper RLS policies
+CREATE POLICY "Users can view own data" ON users 
+FOR SELECT USING (auth.uid() = id);</code></pre>
+            </div>
+            <div class="bad-code-block">
+                <p>No security policies</p>
+<pre><code>-- ❌ BAD: No security policies
+-- Missing RLS implementation</code></pre>
+            </div>
+            <h3><strong>Component Standards:</strong></h3>
+            <div class="good-code-block">
+                <p>Proper error handling</p>
+<pre><code>const [loading, setLoading] = useState(false)
+const [error, setError] = useState&lt;string | null&gt;(null)
+
+try {
+  setLoading(true)
+  const result = await apiCall()
+  setData(result)
+} catch (err) {
+  setError(err.message)
+} finally {
+  setLoading(false)
+}</code></pre>
+            </div>
+            <div class="bad-code-block">
+                <p>No error handling</p>
+<pre><code>const data = await apiCall() // What if this fails?</code></pre>
+            </div>
+
+            <hr>
+            
+            <h2>🎯 <strong>Feature Development Rules</strong></h2>
+            <h3><strong>1. Authentication System</strong></h3>
+            <p><strong>Priority: CRITICAL</strong></p>
+            <h4><strong>Student Features:</strong></h4>
+            <ul>
+            <li>Email/password with PRN validation</li>
+            <li>Email verification system</li>
+            <li>Profile creation with social links</li>
+            <li>Username generation</li>
+            </ul>
+            <h4><strong>Admin Features:</strong></h4>
+            <ul>
+            <li>User approval workflow</li>
+            <li>Bulk user management</li>
+            <li>Role management</li>
+            <li>Account suspension</li>
+            </ul>
+            <h4><strong>Implementation Rules:</strong></h4>
+            <ul>
+            <li>Use Supabase Auth for all authentication</li>
+            <li>Implement proper session management</li>
+            <li>Add middleware for route protection</li>
+            <li>Validate all inputs on both client and server</li>
+            </ul>
+
+            <h3><strong>2. Problem Management</strong></h3>
+            <p><strong>Priority: HIGH</strong></p>
+            <h4><strong>Admin Features:</strong></h4>
+            <ul>
+                <li>Rich text editor for problem descriptions</li>
+                <li>Test case management (input/output)</li>
+                <li>Difficulty level assignment</li>
+                <li>Problem categorization</li>
+                <li>Bulk import/export</li>
+            </ul>
+            <h4><strong>Student Features:</strong></h4>
+            <ul>
+                <li>Problem browsing with filters</li>
+                <li>Difficulty indicators</li>
+                <li>Problem statistics</li>
+                <li>Search and categorization</li>
+            </ul>
+            <h4><strong>Implementation Rules:</strong></h4>
+            <ul>
+                <li>Use Monaco Editor for code examples</li>
+                <li>Implement proper test case validation</li>
+                <li>Add problem versioning</li>
+                <li>Cache problem data for performance</li>
+            </ul>
+
+            <h3><strong>3. Contest System</strong></h3>
+            <p><strong>Priority: HIGH</strong></p>
+            <h4><strong>Admin Features:</strong></h4>
+            <ul>
+                <li>Contest creation wizard</li>
+                <li>Problem assignment</li>
+                <li>Contest scheduling</li>
+                <li>Real-time monitoring</li>
+                <li>Results and analytics</li>
+            </ul>
+            <h4><strong>Student Features:</strong></h4>
+            <ul>
+                <li>Contest registration</li>
+                <li>Live participation</li>
+                <li>Contest leaderboard</li>
+                <li>History and results</li>
+            </ul>
+            <h4><strong>Implementation Rules:</strong></h4>
+            <ul>
+                <li>Use real-time subscriptions for live updates</li>
+                <li>Implement proper timing controls</li>
+                <li>Add contest state management</li>
+                <li>Cache contest data</li>
+            </ul>
+
+            <h3><strong>4. Code Execution</strong></h3>
+            <p><strong>Priority: CRITICAL</strong></p>
+            <h4><strong>Self-Hosted Judge0 Setup:</strong></h4>
+            <ul>
+                <li>Docker deployment on DigitalOcean</li>
+                <li>Security configuration</li>
+                <li>70+ language support</li>
+                <li>Performance monitoring</li>
+            </ul>
+            <h4><strong>Implementation Rules:</strong></h4>
+            <ul>
+                <li>Use Docker Compose for deployment</li>
+                <li>Implement proper sandboxing</li>
+                <li>Add execution time limits</li>
+                <li>Monitor resource usage</li>
+                <li>Handle errors gracefully</li>
+            </ul>
+
+            <h3><strong>5. Leaderboard System</strong></h3>
+            <p><strong>Priority: HIGH</strong></p>
+            <h4><strong>Features:</strong></h4>
+            <ul>
+                <li>Global rankings</li>
+                <li>Contest-specific leaderboards</li>
+                <li>Real-time updates</li>
+                <li>Achievement system</li>
+                <li>Streak tracking</li>
+            </ul>
+            <h4><strong>Implementation Rules:</strong></h4>
+            <ul>
+                <li>Use database views for performance</li>
+                <li>Implement caching for rankings</li>
+                <li>Add real-time updates</li>
+                <li>Track historical data</li>
+            </ul>
+            
+            <hr>
+
+            <h2>🚀 <strong>Deployment Rules</strong></h2>
+            <h3><strong>Self-Hosted Infrastructure:</strong></h3>
+<pre><code># DigitalOcean Droplet Setup
+- OS: Ubuntu 20.04 LTS
+- RAM: 2GB minimum
+- CPU: 1 core minimum
+- Storage: 25GB SSD
+- Network: 1TB transfer</code></pre>
+            <h3><strong>Services to Deploy:</strong></h3>
+            <ol>
+                <li><strong>Judge0</strong> (Code execution)</li>
+                <li><strong>PostgreSQL</strong> (Database)</li>
+                <li><strong>Redis</strong> (Caching)</li>
+                <li><strong>Nginx</strong> (Reverse proxy)</li>
+            </ol>
+            <h3><strong>Environment Variables:</strong></h3>
+<pre><code># Database
+DATABASE_URL=postgresql://user:pass@host:5432/db
+
+# Judge0
+JUDGE0_API_URL=http://your-server:2358
+JUDGE0_API_KEY=your-api-key
+
+# Supabase
+NEXT_PUBLIC_SUPABASE_URL=your-supabase-url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-key</code></pre>
+
+            <hr>
+
+            <h2>📊 <strong>Performance Requirements</strong></h2>
+            <h3><strong>Response Times:</strong></h3>
+            <ul>
+                <li>Page load: &lt; 2 seconds</li>
+                <li>API calls: &lt; 500ms</li>
+                <li>Code execution: &lt; 5 seconds</li>
+                <li>Database queries: &lt; 100ms</li>
+            </ul>
+            <h3><strong>Concurrent Users:</strong></h3>
+            <ul>
+                <li>Support 100+ simultaneous users</li>
+                <li>Handle 1000+ code executions/hour</li>
+                <li>Process 10,000+ database queries/hour</li>
+                <li>Maintain 99.9% uptime</li>
+            </ul>
+            <h3><strong>Mobile Performance:</strong></h3>
+            <ul>
+                <li>Mobile-first responsive design</li>
+                <li>Touch-friendly interactions</li>
+                <li>Optimized for mobile code editing</li>
+                <li>Fast loading on 3G networks</li>
+            </ul>
+
+            <hr>
+            
+            <h2>🔒 <strong>Security Rules</strong></h2>
+            <h3><strong>Authentication Security:</strong></h3>
+            <ul>
+                <li>Use Supabase Auth for all authentication</li>
+                <li>Implement proper session management</li>
+                <li>Add rate limiting for login attempts</li>
+                <li>Validate all user inputs</li>
+            </ul>
+            <h3><strong>Code Execution Security:</strong></h3>
+            <ul>
+                <li>Sandbox all code execution</li>
+                <li>Limit execution time and memory</li>
+                <li>Validate code before execution</li>
+                <li>Monitor for malicious code</li>
+            </ul>
+            <h3><strong>Database Security:</strong></h3>
+            <ul>
+                <li>Enable RLS on all tables</li>
+                <li>Use proper foreign key relationships</li>
+                <li>Implement audit logging</li>
+                <li>Regular backup procedures</li>
+            </ul>
+
+            <hr>
+
+            <h2>🧪 <strong>Testing Rules</strong></h2>
+            <h3><strong>Testing Requirements:</strong></h3>
+            <ul>
+                <li>Unit tests for all core functions</li>
+                <li>Integration tests for APIs</li>
+                <li>End-to-end tests for user flows</li>
+                <li>Performance testing for 100+ users</li>
+                <li>Security testing for vulnerabilities</li>
+            </ul>
+            <h3><strong>Testing Checklist:</strong></h3>
+            <ul>
+                <li><input type="checkbox" disabled> All new features have tests</li>
+                <li><input type="checkbox" disabled> Tests pass on mobile devices</li>
+                <li><input type="checkbox" disabled> Performance tests pass</li>
+                <li><input type="checkbox" disabled> Security tests pass</li>
+                <li><input type="checkbox" disabled> Cross-browser compatibility</li>
+            </ul>
+
+            <hr>
+
+            <h2>📱 <strong>Mobile Development Rules</strong></h2>
+            <h3><strong>Mobile-First Design:</strong></h3>
+            <ul>
+                <li>Design for mobile first, then desktop</li>
+                <li>Use responsive breakpoints</li>
+                <li>Optimize touch interactions</li>
+                <li>Test on real devices</li>
+            </ul>
+            <h3><strong>Mobile-Specific Features:</strong></h3>
+            <ul>
+                <li>Touch-friendly buttons (min 44px)</li>
+                <li>Swipe gestures for navigation</li>
+                <li>Mobile-optimized code editor</li>
+                <li>Offline capability planning</li>
+            </ul>
+            
+            <hr>
+            
+            <h2>🚨 <strong>Emergency Procedures</strong></h2>
+            <h3><strong>If Server Goes Down:</strong></h3>
+            <ol>
+                <li>Check DigitalOcean dashboard</li>
+                <li>SSH into server: <code>ssh root@your-server-ip</code></li>
+                <li>Check Docker status: <code>docker-compose ps</code></li>
+                <li>Restart services: <code>docker-compose restart</code></li>
+                <li>Check logs: <code>docker-compose logs -f</code></li>
+                <li>Restore from backup if needed</li>
+            </ol>
+            <h3><strong>If Database Issues:</strong></h3>
+            <ol>
+                <li>Check Supabase dashboard</li>
+                <li>Verify connection strings</li>
+                <li>Check RLS policies</li>
+                <li>Test database queries</li>
+                <li>Restore from backup</li>
+            </ol>
+            <h3><strong>If Judge0 Fails:</strong></h3>
+            <ol>
+                <li>Check Docker containers: <code>docker-compose ps</code></li>
+                <li>Restart Judge0: <code>docker-compose restart judge0</code></li>
+                <li>Check Redis: <code>docker-compose restart redis</code></li>
+                <li>Verify API endpoints</li>
+                <li>Check resource usage: <code>docker stats</code></li>
+            </ol>
+
+            <hr>
+            
+            <h2>📈 <strong>Success Metrics</strong></h2>
+            <h3><strong>Technical Metrics:</strong></h3>
+            <ul>
+                <li>Page load time &lt; 2 seconds</li>
+                <li>99.9% uptime</li>
+                <li>Support 100+ concurrent users</li>
+                <li>Mobile responsiveness score &gt; 90</li>
+                <li>Security score A+</li>
+            </ul>
+            <h3><strong>User Metrics:</strong></h3>
+            <ul>
+                <li>Student engagement &gt; 80%</li>
+                <li>Problem solve rate &gt; 60%</li>
+                <li>Contest participation &gt; 70%</li>
+                <li>User satisfaction &gt; 4.5/5</li>
+                <li>Daily active users &gt; 100</li>
+            </ul>
+
+            <hr>
+
+            <h2>🎯 <strong>Daily Checklist</strong></h2>
+            <h3><strong>Morning (15 mins):</strong></h3>
+            <ul>
+                <li><input type="checkbox" disabled> Review PROJECT_ROADMAP.md</li>
+                <li><input type="checkbox" disabled> Check current phase priorities</li>
+                <li><input type="checkbox" disabled> Plan today's tasks</li>
+                <li><input type="checkbox" disabled> Update TODO list</li>
+                <li><input type="checkbox" disabled> Check server status</li>
+            </ul>
+            <h3><strong>Development (2-4 hours):</strong></h3>
+            <ul>
+                <li><input type="checkbox" disabled> Focus on ONE feature</li>
+                <li><input type="checkbox" disabled> Write tests for new code</li>
+                <li><input type="checkbox" disabled> Test on mobile devices</li>
+                <li><input type="checkbox" disabled> Update documentation</li>
+                <li><input type="checkbox" disabled> Commit with clear messages</li>
+            </ul>
+            <h3><strong>Evening (15 mins):</strong></h3>
+            <ul>
+                <li><input type="checkbox" disabled> Test all new features</li>
+                <li><input type="checkbox" disabled> Update project status</li>
+                <li><input type="checkbox" disabled> Plan next day's tasks</li>
+                <li><input type="checkbox" disabled> Review code quality</li>
+                <li><input type="checkbox" disabled> Check deployment status</li>
+            </ul>
+
+            <hr>
+            <p><strong>Remember: Follow these rules consistently to ensure project success. Update this document as the project evolves.</strong></p>
+        </section>
+
+        <section id="setup" class="page">
+            <h1>CodePVG Self-Hosted Setup Guide</h1>
+
+            <h2>🎯 <strong>Infrastructure Overview</strong></h2>
+            <h3><strong>Architecture:</strong></h3>
+            <ul>
+                <li><strong>Frontend:</strong> Vercel (Free) - Next.js app</li>
+                <li><strong>Database:</strong> Supabase (Free) - PostgreSQL + Auth</li>
+                <li><strong>Code Execution:</strong> Self-hosted Judge0 on DigitalOcean</li>
+                <li><strong>Total Cost:</strong> ~$13/month</li>
+            </ul>
+            
+            <hr>
+
+            <h2>🚀 <strong>DigitalOcean Droplet Setup</strong></h2>
+            <h3><strong>1. Create Droplet</strong></h3>
+<pre><code># Droplet Specifications
+- OS: Ubuntu 20.04 LTS
+- RAM: 2GB
+- CPU: 1 core
+- Storage: 25GB SSD
+- Network: 1TB transfer
+- Cost: $12/month</code></pre>
+            <h3><strong>2. Initial Server Setup</strong></h3>
+<pre><code># SSH into server
+ssh root@your-server-ip
+
+# Update system
+apt update && apt upgrade -y
+
+# Install Docker
+curl -fsSL https://get.docker.com -o get-docker.sh
+sh get-docker.sh
+
+# Install Docker Compose
+curl -L "https://github.com/docker/compose/releases/download/v2.20.0/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+chmod +x /usr/local/bin/docker-compose
+
+# Install Nginx
+apt install nginx -y
+
+# Install Certbot for SSL
+apt install certbot python3-certbot-nginx -y</code></pre>
+            
+            <hr>
+
+            <h2>🐳 <strong>Judge0 Deployment</strong></h2>
+            <h3><strong>1. Create Judge0 Directory</strong></h3>
+<pre><code>mkdir /opt/judge0
+cd /opt/judge0</code></pre>
+            <h3><strong>2. Docker Compose Configuration</strong></h3>
+<pre><code># docker-compose.yml
+version: '3.8'
+
+services:
+  judge0:
+    image: judge0/judge0:1.13.0
+    ports:
+      - "2358:2358"
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - POSTGRES_HOST=postgres
+      - POSTGRES_DB=judge0
+      - POSTGRES_USER=judge0
+      - POSTGRES_PASSWORD=judge0
+      - JUDGE0_ENABLE_WAIT_RESULT=true
+      - JUDGE0_ENABLE_COMPILER_OPTIONS=true
+      - JUDGE0_ENABLE_PERMISSIONS=true
+      - JUDGE0_ENABLE_BATCH_SIZE_DYNAMIC=true
+      - JUDGE0_ENABLE_WHITELIST=false
+      - JUDGE0_ENABLE_WHITELIST_RESTRICTION=false
+    depends_on:
+      - redis
+      - postgres
+    volumes:
+      - judge0_data:/app
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=judge0
+      - POSTGRES_USER=judge0
+      - POSTGRES_PASSWORD=judge0
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  judge0_data:
+  redis_data:
+  postgres_data:</code></pre>
+            <h3><strong>3. Deploy Judge0</strong></h3>
+<pre><code># Start services
+docker-compose up -d
+
+# Check status
+docker-compose ps
+
+# View logs
+docker-compose logs -f judge0</code></pre>
+
+            <hr>
+            
+            <h2>🔧 <strong>Nginx Configuration</strong></h2>
+            <h3><strong>1. Create Nginx Config</strong></h3>
+<pre><code># /etc/nginx/sites-available/judge0
+server {
+    listen 80;
+    server_name your-domain.com;
+
+    location / {
+        proxy_pass http://localhost:2358;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}</code></pre>
+            <h3><strong>2. Enable Site</strong></h3>
+<pre><code># Create symlink
+ln -s /etc/nginx/sites-available/judge0 /etc/nginx/sites-enabled/
+
+# Test configuration
+nginx -t
+
+# Restart Nginx
+systemctl restart nginx</code></pre>
+            <h3><strong>3. SSL Certificate</strong></h3>
+<pre><code># Get SSL certificate
+certbot --nginx -d your-domain.com
+
+# Auto-renewal
+crontab -e
+# Add: 0 12 * * * /usr/bin/certbot renew --quiet</code></pre>
+            
+            <hr>
+
+            <h2>🔒 <strong>Security Configuration</strong></h2>
+            <h3><strong>1. Firewall Setup</strong></h3>
+<pre><code># Install UFW
+apt install ufw -y
+
+# Configure firewall
+ufw default deny incoming
+ufw default allow outgoing
+ufw allow ssh
+ufw allow 80
+ufw allow 443
+ufw enable</code></pre>
+            <h3><strong>2. Judge0 Security</strong></h3>
+<pre><code># Create judge0 user
+useradd -r -s /bin/false judge0
+
+# Set proper permissions
+chown -R judge0:judge0 /opt/judge0
+chmod 755 /opt/judge0</code></pre>
+            <h3><strong>3. Resource Limits</strong></h3>
+<pre><code># Add to docker-compose.yml
+services:
+  judge0:
+    # ... existing config ...
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: '0.5'
+        reservations:
+          memory: 512M
+          cpus: '0.25'</code></pre>
+
+            <hr>
+
+            <h2>📊 <strong>Monitoring Setup</strong></h2>
+            <h3><strong>1. System Monitoring</strong></h3>
+<pre><code># Install htop for monitoring
+apt install htop -y
+
+# Install Docker stats
+docker stats</code></pre>
+            <h3><strong>2. Log Monitoring</strong></h3>
+<pre><code># View Judge0 logs
+docker-compose logs -f judge0
+
+# View system logs
+journalctl -f</code></pre>
+            <h3><strong>3. Health Checks</strong></h3>
+<pre><code># Create health check script
+cat > /opt/judge0/health-check.sh &lt;&lt; 'EOF'
+#!/bin/bash
+curl -f http://localhost:2358/health || exit 1
+EOF
+
+chmod +x /opt/judge0/health-check.sh
+
+# Add to crontab
+crontab -e
+# Add: */5 * * * * /opt/judge0/health-check.sh</code></pre>
+
+            <hr>
+
+            <h2>🚀 <strong>Frontend Deployment (Vercel)</strong></h2>
+            <h3><strong>1. Environment Variables</strong></h3>
+<pre><code># Add to Vercel dashboard
+NEXT_PUBLIC_JUDGE0_API_URL=https://your-domain.com
+NEXT_PUBLIC_RAPIDAPI_KEY=your-rapidapi-key
+NEXT_PUBLIC_SUPABASE_URL=your-supabase-url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-key</code></pre>
+            <h3><strong>2. Update Judge0 Client</strong></h3>
+<pre><code>// src/lib/judge0/client.ts
+const JUDGE0_API_BASE = process.env.NEXT_PUBLIC_JUDGE0_API_URL || 'https://your-domain.com'</code></pre>
+
+            <hr>
+
+            <h2>🔄 <strong>Backup Strategy</strong></h2>
+            <h3><strong>1. Database Backup</strong></h3>
+<pre><code># Create backup script
+cat > /opt/judge0/backup.sh &lt;&lt; 'EOF'
+#!/bin/bash
+DATE=$(date +%Y%m%d_%H%M%S)
+docker-compose exec postgres pg_dump -U judge0 judge0 > /opt/judge0/backups/judge0_$DATE.sql
+find /opt/judge0/backups -name "*.sql" -mtime +7 -delete
+EOF
+
+chmod +x /opt/judge0/backup.sh
+
+# Create backups directory
+mkdir -p /opt/judge0/backups
+
+# Add to crontab (daily backup)
+crontab -e
+# Add: 0 2 * * * /opt/judge0/backup.sh</code></pre>
+            <h3><strong>2. Configuration Backup</strong></h3>
+<pre><code># Backup configuration files
+tar -czf /opt/judge0/config-backup.tar.gz /opt/judge0/docker-compose.yml /etc/nginx/sites-available/judge0</code></pre>
+
+            <hr>
+
+            <h2>🚨 <strong>Troubleshooting</strong></h2>
+            <h3><strong>Common Issues:</strong></h3>
+            <h4><strong>1. Judge0 Not Starting</strong></h4>
+<pre><code># Check logs
+docker-compose logs judge0
+
+# Restart services
+docker-compose restart
+
+# Check resources
+docker stats</code></pre>
+            <h4><strong>2. Database Connection Issues</strong></h4>
+<pre><code># Check PostgreSQL
+docker-compose logs postgres
+
+# Test connection
+docker-compose exec postgres psql -U judge0 -d judge0</code></pre>
+            <h4><strong>3. Redis Connection Issues</strong></h4>
+<pre><code># Check Redis
+docker-compose logs redis
+
+# Test Redis
+docker-compose exec redis redis-cli ping</code></pre>
+            <h4><strong>4. Nginx Issues</strong></h4>
+<pre><code># Check Nginx status
+systemctl status nginx
+
+# Test configuration
+nginx -t
+
+# Restart Nginx
+systemctl restart nginx</code></pre>
+
+            <hr>
+
+            <h2>📈 <strong>Performance Optimization</strong></h2>
+            <h3><strong>1. Database Optimization</strong></h3>
+<pre><code>-- Add indexes for better performance
+CREATE INDEX idx_submissions_user_id ON submissions(user_id);
+CREATE INDEX idx_submissions_problem_id ON submissions(problem_id);
+CREATE INDEX idx_submissions_created_at ON submissions(created_at);</code></pre>
+            <h3><strong>2. Redis Optimization</strong></h3>
+<pre><code># Configure Redis for better performance
+echo "maxmemory 256mb" >> /opt/judge0/redis.conf
+echo "maxmemory-policy allkeys-lru" >> /opt/judge0/redis.conf</code></pre>
+            <h3><strong>3. Nginx Optimization</strong></h3>
+<pre><code># Add to nginx config
+client_max_body_size 10M;
+proxy_read_timeout 300;
+proxy_connect_timeout 300;
+proxy_send_timeout 300;</code></pre>
+
+            <hr>
+            
+            <h2>💰 <strong>Cost Breakdown</strong></h2>
+            <h3><strong>Monthly Costs:</strong></h3>
+            <ul>
+                <li><strong>DigitalOcean Droplet:</strong> $12/month</li>
+                <li><strong>Domain:</strong> $1/month</li>
+                <li><strong>Vercel:</strong> $0/month (Free)</li>
+                <li><strong>Supabase:</strong> $0/month (Free)</li>
+                <li><strong>Total:</strong> ~$13/month</li>
+            </ul>
+            <h3><strong>Scaling Costs:</strong></h3>
+            <ul>
+                <li><strong>4GB RAM Droplet:</strong> $24/month</li>
+                <li><strong>8GB RAM Droplet:</strong> $48/month</li>
+                <li><strong>Load Balancer:</strong> $12/month</li>
+                <li><strong>Backup Storage:</strong> $5/month</li>
+            </ul>
+
+            <hr>
+
+            <h2>🎯 <strong>Success Metrics</strong></h2>
+            <h3><strong>Performance Targets:</strong></h3>
+            <ul>
+                <li><strong>Response Time:</strong> &lt; 2 seconds</li>
+                <li><strong>Uptime:</strong> 99.9%</li>
+                <li><strong>Concurrent Users:</strong> 100+</li>
+                <li><strong>Code Executions:</strong> 1000+/hour</li>
+                <li><strong>Database Queries:</strong> 10,000+/hour</li>
+            </ul>
+            <h3><strong>Monitoring Checklist:</strong></h3>
+            <ul>
+                <li><input type="checkbox" disabled> Server resources (CPU, RAM, Disk)</li>
+                <li><input type="checkbox" disabled> Judge0 API response times</li>
+                <li><input type="checkbox" disabled> Database performance</li>
+                <li><input type="checkbox" disabled> Redis cache hit rate</li>
+                <li><input type="checkbox" disabled> Nginx request handling</li>
+                <li><input type="checkbox" disabled> SSL certificate status</li>
+                <li><input type="checkbox" disabled> Backup completion</li>
+                <li><input type="checkbox" disabled> Security updates</li>
+            </ul>
+
+            <hr>
+            <p><strong>This setup provides a robust, self-hosted solution for CodePVG with minimal costs and maximum control.</strong></p>
+
+        </section>
+
+        <section id="analysis" class="page">
+            <h1>CodePVG Project Analysis - What We've Already Built</h1>
+            <h2>🎉 <strong>EXCELLENT NEWS! We're 85% Complete!</strong></h2>
+            <p>Based on my analysis of your existing codebase, here's what we've already implemented:</p>
+            
+            <hr>
+
+            <h2>✅ <strong>COMPLETED FEATURES (85%)</strong></h2>
+            <h3><strong>1. Authentication System - COMPLETE</strong></h3>
+            <ul>
+                <li><input type="checkbox" disabled checked> Email/password registration with PRN validation</li>
+                <li><input type="checkbox" disabled checked> Email verification system with proper flow</li>
+                <li><input type="checkbox" disabled checked> Password reset functionality</li>
+                <li><input type="checkbox" disabled checked> Profile creation with social links</li>
+                <li><input type="checkbox" disabled checked> Username generation and management</li>
+                <li><input type="checkbox" disabled checked> Admin approval workflow with user management</li>
+                <li><input type="checkbox" disabled checked> Role-based access control (student/admin)</li>
+                <li><input type="checkbox" disabled checked> Middleware protection for routes</li>
+            </ul>
+            <h3><strong>2. Problem Management System - COMPLETE</strong></h3>
+            <ul>
+                <li><input type="checkbox" disabled checked> Problem creation with rich text descriptions</li>
+                <li><input type="checkbox" disabled checked> Test case management (input/output)</li>
+                <li><input type="checkbox" disabled checked> Difficulty level assignment (easy/medium/hard)</li>
+                <li><input type="checkbox" disabled checked> Problem categorization and tagging</li>
+                <li><input type="checkbox" disabled checked> Problem browsing with filters</li>
+                <li><input type="checkbox" disabled checked> Problem statistics and solve rates</li>
+                <li><input type="checkbox" disabled checked> Monaco Editor integration for code examples</li>
+            </ul>
+            <h3><strong>3. Contest System - COMPLETE</strong></h3>
+            <ul>
+                <li><input type="checkbox" disabled checked> Contest creation and management</li>
+                <li><input type="checkbox" disabled checked> Problem assignment to contests</li>
+                <li><input type="checkbox" disabled checked> Contest scheduling with timers</li>
+                <li><input type="checkbox" disabled checked> Real-time countdown with auto-submit</li>
+                <li><input type="checkbox" disabled checked> Contest participation tracking</li>
+                <li><input type="checkbox" disabled checked> Contest leaderboards with rankings</li>
+                <li><input type="checkbox" disabled checked> Contest notifications and warnings</li>
+            </ul>
+            <h3><strong>4. Code Execution System - COMPLETE</strong></h3>
+            <ul>
+                <li><input type="checkbox" disabled checked> Judge0 integration with 70+ languages</li>
+                <li><input type="checkbox" disabled checked> Real-time code execution with polling</li>
+                <li><input type="checkbox" disabled checked> Multiple language support (JavaScript, Python, Java, C++, etc.)</li>
+                <li><input type="checkbox" disabled checked> Test case validation and execution</li>
+                <li><input type="checkbox" disabled checked> Execution time tracking and memory monitoring</li>
+                <li><input type="checkbox" disabled checked> Error handling and reporting</li>
+                <li><input type="checkbox" disabled checked> Contest mode with copy-paste restrictions</li>
+            </ul>
+            <h3><strong>5. Leaderboard System - COMPLETE</strong></h3>
+            <ul>
+                <li><input type="checkbox" disabled checked> Global leaderboard with rankings</li>
+                <li><input type="checkbox" disabled checked> Contest-specific leaderboards</li>
+                <li><input type="checkbox" disabled checked> Real-time updates with live rankings</li>
+                <li><input type="checkbox" disabled checked> Achievement system with badges</li>
+                <li><input type="checkbox" disabled checked> Streak tracking and points system</li>
+                <li><input type="checkbox" disabled checked> Hall of Fame for top performers</li>
+            </ul>
+            <h3><strong>6. Admin Dashboard - COMPLETE</strong></h3>
+            <ul>
+                <li><input type="checkbox" disabled checked> User management with approval/rejection</li>
+                <li><input type="checkbox" disabled checked> Bulk user operations and search</li>
+                <li><input type="checkbox" disabled checked> Contest management and monitoring</li>
+                <li><input type="checkbox" disabled checked> Platform analytics and statistics</li>
+                <li><input type="checkbox" disabled checked> Real-time monitoring of user activity</li>
+                <li><input type="checkbox" disabled checked> User role management and permissions</li>
+            </ul>
+            <h3><strong>7. User Profiles - COMPLETE</strong></h3>
+            <ul>
+                <li><input type="checkbox" disabled checked> Public profile pages with stats</li>
+                <li><input type="checkbox" disabled checked> Profile customization and settings</li>
+                <li><input type="checkbox" disabled checked> Social links and bio information</li>
+                <li><input type="checkbox" disabled checked> Achievement display and badges</li>
+                <li><input type="checkbox" disabled checked> Activity history and submissions</li>
+                <li><input type="checkbox" disabled checked> Username-based URLs (/profile/[username])</li>
+            </ul>
+            <h3><strong>8. Database Schema - COMPLETE</strong></h3>
+            <ul>
+                <li><input type="checkbox" disabled checked> All core tables implemented</li>
+                <li><input type="checkbox" disabled checked> Row-Level Security (RLS) enabled</li>
+                <li><input type="checkbox" disabled checked> Proper relationships and foreign keys</li>
+                <li><input type="checkbox" disabled checked> Indexes for performance optimization</li>
+                <li><input type="checkbox" disabled checked> Sample data and test cases</li>
+            </ul>
+            
+            <hr>
+
+            <h2>🔄 <strong>REMAINING WORK (15%)</strong></h2>
+            <h3><strong>1. Notifications System - PENDING</strong></h3>
+            <ul>
+                <li><input type="checkbox" disabled> Real-time notifications for contests</li>
+                <li><input type="checkbox" disabled> Email notifications for approvals</li>
+                <li><input type="checkbox" disabled> Push notifications for mobile</li>
+                <li><input type="checkbox" disabled> Notification preferences and settings</li>
+            </ul>
+            <h3><strong>2. Testing & Quality Assurance - PENDING</strong></h3>
+            <ul>
+                <li><input type="checkbox" disabled> Unit tests for core functions</li>
+                <li><input type="checkbox" disabled> Integration tests for APIs</li>
+                <li><input type="checkbox" disabled> End-to-end tests for user flows</li>
+                <li><input type="checkbox" disabled> Performance testing (100+ users)</li>
+                <li><input type="checkbox" disabled> Security testing and audit</li>
+            </ul>
+            <h3><strong>3. Performance Optimization - PENDING</strong></h3>
+            <ul>
+                <li><input type="checkbox" disabled> Database query optimization</li>
+                <li><input type="checkbox" disabled> Caching implementation</li>
+                <li><input type="checkbox" disabled> Image optimization</li>
+                <li><input type="checkbox" disabled> Code splitting and lazy loading</li>
+                <li><input type="checkbox" disabled> CDN setup for static assets</li>
+            </ul>
+            <h3><strong>4. Self-Hosted Judge0 Deployment - PENDING</strong></h3>
+            <ul>
+                <li><input type="checkbox" disabled> DigitalOcean droplet setup</li>
+                <li><input type="checkbox" disabled> Docker deployment</li>
+                <li><input type="checkbox" disabled> Security configuration</li>
+                <li><input type="checkbox" disabled> Performance monitoring</li>
+                <li><input type="checkbox" disabled> Backup and recovery</li>
+            </ul>
+            <h3><strong>5. Production Deployment - PENDING</strong></h3>
+            <ul>
+                <li><input type="checkbox" disabled> Vercel deployment with environment variables</li>
+                <li><input type="checkbox" disabled> Domain configuration and SSL</li>
+                <li><input type="checkbox" disabled> Monitoring and alerting setup</li>
+                <li><input type="checkbox" disabled> Error tracking and logging</li>
+                <li><input type="checkbox" disabled> Performance monitoring</li>
+            </ul>
+
+            <hr>
+            
+            <h2>🎯 <strong>Current Project Status</strong></h2>
+            <h3><strong>What's Working:</strong></h3>
+            <ul>
+                <li>✅ Complete authentication system</li>
+                <li>✅ Full problem management</li>
+                <li>✅ Contest system with timers</li>
+                <li>✅ Code execution with Judge0</li>
+                <li>✅ Leaderboard and rankings</li>
+                <li>✅ Admin dashboard</li>
+                <li>✅ User profiles and search</li>
+                <li>✅ Database with proper security</li>
+            </ul>
+            <h3><strong>What Needs Work:</strong></h3>
+            <ul>
+                <li>🔄 Notifications system</li>
+                <li>🔄 Testing and QA</li>
+                <li>🔄 Performance optimization</li>
+                <li>🔄 Self-hosted Judge0</li>
+                <li>🔄 Production deployment</li>
+            </ul>
+
+            <hr>
+
+            <h2>💰 <strong>Cost Analysis for Your Scale</strong></h2>
+            <h3><strong>Current Setup (Free Tier):</strong></h3>
+            <ul>
+                <li><strong>Vercel:</strong> $0/month (Free)</li>
+                <li><strong>Supabase:</strong> $0/month (Free)</li>
+                <li><strong>Judge0:</strong> $0/month (Free tier - 1,000 executions)</li>
+            </ul>
+            <h3><strong>For 100+ Daily Users:</strong></h3>
+            <ul>
+                <li><strong>Vercel:</strong> $0/month (Free tier sufficient)</li>
+                <li><strong>Supabase:</strong> $0/month (Free tier sufficient)</li>
+                <li><strong>Judge0 Pro:</strong> $25/month (30,000+ executions)</li>
+            </ul>
+            <p><strong>Total Monthly Cost: $25</strong></p>
+            
+            <hr>
+            
+            <h2>🚀 <strong>Next Steps Recommendation</strong></h2>
+            <p>Since you're 85% complete, I recommend:</p>
+            <ul>
+                <li>Deploy current version to production (2-3 days)</li>
+                <li>Add notifications system (1 week)</li>
+                <li>Implement testing (1 week)</li>
+                <li>Deploy self-hosted Judge0 (2-3 days)</li>
+                <li>Performance optimization (1 week)</li>
+            </ul>
+            <p><strong>Total remaining time: 3-4 weeks</strong></p>
+            
+            <hr>
+
+            <h2>🎉 <strong>You're Almost There!</strong></h2>
+            <p>Your CodePVG project is <strong>85% complete</strong> and already has all the core features working! The remaining 15% is mostly polish, testing, and deployment.</p>
+            <p><strong>Would you like me to help you:</strong></p>
+            <ul>
+                <li>Deploy the current version to production?</li>
+                <li>Add the notifications system?</li>
+                <li>Set up self-hosted Judge0?</li>
+                <li>Start with testing and optimization?</li>
+            </ul>
+            <p><strong>You've built an impressive platform! 🎉</strong></p>
+        </section>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page');
+
+            function showPage(pageId) {
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+                const activePage = document.querySelector(pageId);
+                if (activePage) {
+                    activePage.classList.add('active');
+                }
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if(link.getAttribute('href') === pageId) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    const pageId = this.getAttribute('href');
+                    window.location.hash = pageId;
+                    showPage(pageId);
+                });
+            });
+            
+            const initialPage = window.location.hash || '#roadmap';
+            showPage(initialPage);
+        });
+    </script>
+
+</body>
+</html>
